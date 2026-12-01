@@ -1,0 +1,6 @@
+{
+  "name": "HKDSE Bonding & Structure Simulator",
+  "description": "Interactive 3D Chemistry simulator for HKDSE Chapter 9 comparing giant ionic, giant metallic, giant covalent, and simple molecular structures across temperature and phase changes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
