@@ -235,6 +235,13 @@ export function LatticeViewport3D({
     const matElectron = new THREE.MeshBasicMaterial({
       color: 0xe11d48,
     });
+    const electronSeaGeo = new THREE.SphereGeometry(1, 24, 18);
+    const matElectronSea = new THREE.MeshBasicMaterial({
+      color: 0xf43f5e,
+      transparent: true,
+      opacity: 0.055,
+      depthWrite: false,
+    });
 
     const latticeGroup = new THREE.Group();
     scene.add(latticeGroup);
@@ -242,6 +249,7 @@ export function LatticeViewport3D({
     let particlesRuntime: SimParticleRuntime[] = [];
     let bondsRuntime: SimBondRuntime[] = [];
     let electronsRuntime: ElectronRuntime[] = [];
+    let electronSeaMesh: THREE.Mesh | null = null;
 
     function clearLatticeGroup() {
       for (const b of bondsRuntime) {
@@ -253,6 +261,7 @@ export function LatticeViewport3D({
       particlesRuntime = [];
       bondsRuntime = [];
       electronsRuntime = [];
+      electronSeaMesh = null;
       _molOffsets.clear();
       _molVels.clear();
       _molRotations.clear();
@@ -376,15 +385,18 @@ export function LatticeViewport3D({
         });
       });
 
-      // Sea of delocalized electrons for Iron (Fe)
+      // Sea of delocalized electrons for Iron (Fe): no inter-ion sticks, freely moving e⁻ + subtle sea aura
       if (id === 'fe') {
-        const electronCount = 42;
+        electronSeaMesh = new THREE.Mesh(electronSeaGeo, matElectronSea);
+        latticeGroup.add(electronSeaMesh);
+
+        const electronCount = 64;
         for (let i = 0; i < electronCount; i++) {
           const eMesh = new THREE.Mesh(sphereGeo, matElectron);
-          eMesh.scale.setScalar(0.068);
-          const px = (seeded(i * 5 + 1) - 0.5) * 2.5;
-          const py = (seeded(i * 5 + 2) - 0.5) * 2.1;
-          const pz = (seeded(i * 5 + 3) - 0.5) * 2.5;
+          eMesh.scale.setScalar(0.072);
+          const px = (seeded(i * 5 + 1) - 0.5) * 2.8;
+          const py = (seeded(i * 5 + 2) - 0.5) * 2.3;
+          const pz = (seeded(i * 5 + 3) - 0.5) * 2.8;
           eMesh.position.set(px, py, pz);
           latticeGroup.add(eMesh);
           electronsRuntime.push({
@@ -396,7 +408,7 @@ export function LatticeViewport3D({
               (seeded(i * 13 + 3) - 0.5) * 2,
             )
               .normalize()
-              .multiplyScalar(1.6 + seeded(i) * 1.1),
+              .multiplyScalar(1.65 + seeded(i) * 1.15),
           });
         }
       }
@@ -623,9 +635,15 @@ export function LatticeViewport3D({
       }
 
       // Update sea of delocalized electrons for Fe
+      if (electronSeaMesh) {
+        electronSeaMesh.visible = bondsOn && metrics.phase !== 'gas';
+        const seaScale = expansion * (metrics.phase === 'liquid' ? 1.08 : 1.0);
+        electronSeaMesh.scale.set(2.05 * seaScale, 1.75 * seaScale, 2.05 * seaScale);
+        matElectronSea.opacity = 0.055 * Math.max(0.35, metrics.latticeBondIntegrity);
+      }
       if (electronsRuntime.length > 0) {
         const speedBoost = 1 + metrics.vibrationAmplitude * 1.4;
-        const bound = metrics.phase === 'gas' ? 2.4 : 1.55 * expansion;
+        const bound = metrics.phase === 'gas' ? 2.4 : 1.62 * expansion;
         for (let i = 0; i < electronsRuntime.length; i++) {
           const er = electronsRuntime[i];
           if (!paused) {
@@ -686,6 +704,8 @@ export function LatticeViewport3D({
       matFe.dispose();
       matDiamond.dispose();
       matElectron.dispose();
+      electronSeaGeo.dispose();
+      matElectronSea.dispose();
       envTex.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {

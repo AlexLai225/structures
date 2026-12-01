@@ -17,7 +17,6 @@ export interface BondVisualInfo {
   intramolecularNote?: string;
   strengthCategory: 'Very Weak' | 'Strong' | 'Very Strong';
   relativeStrengthPercent: number; // 0-100 visual bar representing energy needed to overcome lattice/intermolecular forces
-  typicalEnergyLabel: string;
 }
 
 export interface SubstanceSpec {
@@ -93,7 +92,6 @@ export const SUBSTANCES: Record<SubstanceId, SubstanceSpec> = {
       intramolecularNote: 'C=O bonds stay 100% intact even when CO₂ turns into gas.',
       strengthCategory: 'Very Weak',
       relativeStrengthPercent: 6,
-      typicalEnergyLabel: '~1–10 kJ mol⁻¹ (intermolecular)',
     },
   },
   nacl: {
@@ -127,7 +125,6 @@ export const SUBSTANCES: Record<SubstanceId, SubstanceSpec> = {
       primaryBondColor: '#10B981',
       strengthCategory: 'Strong',
       relativeStrengthPercent: 52,
-      typicalEnergyLabel: '788 kJ mol⁻¹ (lattice enthalpy)',
     },
   },
   fe: {
@@ -161,7 +158,6 @@ export const SUBSTANCES: Record<SubstanceId, SubstanceSpec> = {
       primaryBondColor: '#D97706',
       strengthCategory: 'Strong',
       relativeStrengthPercent: 68,
-      typicalEnergyLabel: '~415 kJ mol⁻¹ (atomization)',
     },
   },
   diamond: {
@@ -194,7 +190,6 @@ export const SUBSTANCES: Record<SubstanceId, SubstanceSpec> = {
       primaryBondColor: '#4F46E5',
       strengthCategory: 'Very Strong',
       relativeStrengthPercent: 98,
-      typicalEnergyLabel: '348 kJ mol⁻¹ × 4 bonds per C atom',
     },
   },
 };

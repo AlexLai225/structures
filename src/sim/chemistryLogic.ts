@@ -351,46 +351,31 @@ export function get3DLatticeTemplate(substanceId: SubstanceId): LatticeTemplate 
   }
 
   if (substanceId === 'fe') {
-    // Closely packed 3x3x3 metallic lattice of Fe ions (layers with slight staggered offset)
-    const spacingX = 1.05;
-    const spacingY = 0.92;
-    const spacingZ = 1.05;
-    const indexGrid: number[][][] = [];
+    // Spaced regular 3x3x3 layers of Feⁿ⁺ cations (non-directional metallic bonding; no covalent-like rods)
+    const spacingX = 1.12;
+    const spacingY = 1.02;
+    const spacingZ = 1.12;
     let id = 0;
 
     for (let iy = 0; iy < 3; iy++) {
-      indexGrid[iy] = [];
-      const layerOffset = iy % 2 === 1 ? spacingX * 0.28 : 0;
+      const layerOffset = iy % 2 === 1 ? spacingX * 0.34 : 0;
       for (let ix = 0; ix < 3; ix++) {
-        indexGrid[iy][ix] = [];
         for (let iz = 0; iz < 3; iz++) {
           particles.push({
             id,
             kind: 'fe',
             position: [
-              (ix - 1) * spacingX + layerOffset - 0.1,
+              (ix - 1) * spacingX + layerOffset - 0.12,
               (iy - 1) * spacingY,
-              (iz - 1) * spacingZ + (iy % 2 === 1 ? 0.15 : -0.05),
+              (iz - 1) * spacingZ + (iy % 2 === 1 ? 0.16 : -0.06),
             ],
-            radius: 0.31,
+            radius: 0.285,
           });
-          indexGrid[iy][ix][iz] = id;
           id++;
         }
       }
     }
 
-    // Metallic attraction links between nearest neighbors
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const a = particles[i].position;
-        const b = particles[j].position;
-        const d = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-        if (d < 1.28) {
-          bonds.push({ fromIndex: i, toIndex: j, kind: 'metallic' });
-        }
-      }
-    }
     return { particles, bonds };
   }
 

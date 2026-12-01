@@ -141,11 +141,8 @@ export function BondStrengthSpectrum({
                 </span>
               </div>
 
-              <div className="mt-1 flex items-center justify-between text-[11px] text-slate-500 gap-2">
+              <div className="mt-1 flex items-center text-[11px] text-slate-500">
                 <span className="truncate">{spec.bonding.primaryBondName}</span>
-                <span className="font-mono shrink-0 tabular-nums">
-                  {spec.bonding.typicalEnergyLabel}
-                </span>
               </div>
             </div>
           );

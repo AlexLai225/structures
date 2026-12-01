@@ -76,7 +76,7 @@ test('3D lattice templates generate accurate particles and bonds for all four st
 
   const fe = get3DLatticeTemplate('fe');
   assert.equal(fe.particles.length, 27);
-  assert.ok(fe.bonds.length > 30);
+  assert.equal(fe.bonds.length, 0);
 
   const diamond = get3DLatticeTemplate('diamond');
   assert.ok(diamond.particles.length >= 16);
